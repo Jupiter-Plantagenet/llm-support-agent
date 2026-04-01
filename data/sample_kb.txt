@@ -1,0 +1,81 @@
+# NovaPay Knowledge Base — Customer Support FAQ
+
+## General
+
+Q: What is NovaPay?
+A: NovaPay is a cloud-based payment processing platform that enables businesses to accept credit cards, bank transfers, and cryptocurrency payments through a single unified API.
+
+Q: Which countries does NovaPay support?
+A: NovaPay currently supports merchants in 45 countries across North America, Europe, and Asia-Pacific. A full list is available at docs.novapay.io/countries.
+
+Q: What currencies can I accept?
+A: NovaPay supports over 120 fiat currencies and 15 major cryptocurrencies including BTC, ETH, USDC, and USDT.
+
+## Account & Onboarding
+
+Q: How do I create a NovaPay account?
+A: Visit app.novapay.io/signup, provide your business details, and complete KYC verification. Most accounts are approved within 24 hours.
+
+Q: What documents are required for KYC?
+A: You will need a government-issued ID, proof of business registration, and a recent bank statement. Additional documents may be required for high-risk categories.
+
+Q: How do I get my API keys?
+A: After account approval, navigate to Settings → API Keys in your dashboard. You will receive a publishable key (for client-side) and a secret key (for server-side).
+
+## Payments & Transactions
+
+Q: What are NovaPay's transaction fees?
+A: Standard fees are 2.9% + $0.30 per successful card transaction. Bank transfers are 1.0% with a $5 cap. Crypto payments are 1.5% flat. Volume discounts are available for merchants processing over $50,000/month.
+
+Q: How long do payouts take?
+A: Standard payouts arrive in 2 business days (T+2). Express payouts (available on Pro plans) arrive within 30 minutes for an additional 0.5% fee.
+
+Q: How do I issue a refund?
+A: Refunds can be issued from the dashboard under Transactions → select transaction → Refund. API refunds use POST /v1/refunds with the transaction ID. Refunds are processed within 5-10 business days.
+
+Q: What happens if a payment fails?
+A: Failed payments return an error code and message. Common codes: PAY_001 (insufficient funds), PAY_002 (card declined), PAY_003 (expired card). Enable automatic retries in Settings → Payment Recovery.
+
+## Integration & API
+
+Q: Which programming languages does the SDK support?
+A: Official SDKs are available for Python, Node.js, Ruby, Go, PHP, and Java. Community SDKs exist for Rust and C#.
+
+Q: How do I test my integration?
+A: Use your test API keys (prefixed with sk_test_) to make sandbox transactions. Test card numbers: 4242424242424242 (success), 4000000000000002 (decline).
+
+Q: What is the API rate limit?
+A: Standard plans allow 100 requests/second. Pro plans allow 1,000 requests/second. Enterprise plans have custom limits.
+
+Q: How do I set up webhooks?
+A: Navigate to Settings → Webhooks → Add Endpoint. Provide your URL and select the events you want to receive. All webhooks include a signature header for verification.
+
+## Security
+
+Q: Is NovaPay PCI compliant?
+A: Yes, NovaPay is PCI DSS Level 1 certified. When using our hosted checkout or Elements SDK, your PCI scope is minimized to SAQ-A.
+
+Q: How does NovaPay handle fraud detection?
+A: NovaPay Radar uses machine learning to score every transaction in real-time. You can configure custom rules in the dashboard under Risk → Rules.
+
+Q: What should I do if I suspect unauthorized access?
+A: Immediately rotate your API keys in Settings → API Keys → Rotate. Contact security@novapay.io and enable two-factor authentication if not already active.
+
+## Billing & Plans
+
+Q: What plans does NovaPay offer?
+A: Starter (free, 2.9% + $0.30), Pro ($49/month, lower fees + express payouts), Enterprise (custom pricing, dedicated support, SLA).
+
+Q: How do I upgrade my plan?
+A: Go to Settings → Billing → Change Plan. Upgrades take effect immediately. Downgrades take effect at the next billing cycle.
+
+Q: Can I cancel my account?
+A: Yes. Go to Settings → Account → Close Account. Pending payouts will be processed before closure. There are no cancellation fees.
+
+## Support
+
+Q: How do I contact support?
+A: Email support@novapay.io, use the live chat in your dashboard, or call +1-888-NOVAPAY (Mon-Fri 9AM-6PM EST). Pro and Enterprise plans include priority support with 1-hour response times.
+
+Q: Where can I find the API documentation?
+A: Full API reference is available at docs.novapay.io. Interactive examples and guides are at docs.novapay.io/guides.

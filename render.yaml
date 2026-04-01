@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: llm-support-agent
+    plan: free
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: OPENAI_API_KEY
+        value: ""
+      - key: PYTHON_VERSION
+        value: "3.11.0"

@@ -4,6 +4,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 
 from app import __version__
 from app.agent import DemoAgent, SupportAgent
@@ -48,6 +49,12 @@ app = FastAPI(
     description="LLM-powered customer support agent with RAG. Set DEMO_MODE=true for portfolio demos without an API key.",
     lifespan=lifespan,
 )
+
+
+@app.get("/", include_in_schema=False)
+async def root():
+    """Redirect root to interactive API docs."""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health", response_model=HealthResponse)

@@ -79,8 +79,9 @@ CHAT_HTML = """<!DOCTYPE html>
   .msg .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
   .msg.user .avatar { background: var(--accent); color: #fff; }
   .msg.bot .avatar { background: #e8eaf0; color: var(--brand); }
-  .sources { margin-top: 8px; font-size: 0.75rem; color: #888; }
-  .sources span { background: #f0f2f5; padding: 2px 8px; border-radius: 4px; display: inline-block; margin: 2px 0; }
+  .sources { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.75rem; }
+  .sources-label { color: #999; font-weight: 500; }
+  .sources .pill { background: #eef1f6; color: #555; padding: 3px 10px; border-radius: 100px; border: 1px solid #e2e6ec; white-space: nowrap; }
   .typing { display: inline-flex; gap: 4px; padding: 12px 16px; }
   .typing span { width: 6px; height: 6px; background: #aaa; border-radius: 50%; animation: bounce 1.2s infinite; }
   .typing span:nth-child(2) { animation-delay: 0.2s; }
@@ -169,8 +170,8 @@ function addMsg(text, role, sources) {
   let html = '<div class="avatar">' + (role === 'user' ? 'You' : 'AI') + '</div>';
   html += '<div><div class="bubble">' + text.replace(/\\n/g, '<br>') + '</div>';
   if (sources && sources.length && role === 'bot') {
-    html += '<div class="sources">Sources: ';
-    sources.forEach(s => { html += '<span>' + s.substring(0, 80) + '</span> '; });
+    html += '<div class="sources"><span class="sources-label">Sources:</span>';
+    sources.forEach(s => { html += '<span class="pill">' + s + '</span>'; });
     html += '</div>';
   }
   html += '</div>';

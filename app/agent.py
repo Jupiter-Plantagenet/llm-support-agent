@@ -108,7 +108,33 @@ class SupportAgent:
         _rate_limit()
         chain = self._get_chain()
         source_docs = self._retriever.invoke(query)
-        sources = [doc.page_content[:120].replace("\n", " ") for doc in source_docs]
+
+        # Extract clean section titles from source chunks
+        sources = []
+        seen = set()
+        for doc in source_docs:
+            text = doc.page_content.strip()
+            # Try to extract the section header (## Section or Q: Question)
+            label = None
+            for line in text.split("\n"):
+                line = line.strip()
+                if line.startswith("## "):
+                    label = line[3:].strip()
+                    break
+                elif line.startswith("Q: "):
+                    label = line[3:].strip()
+                    break
+            if not label:
+                # Fallback: first meaningful line, truncated
+                for line in text.split("\n"):
+                    line = line.strip()
+                    if line and not line.startswith("#"):
+                        label = line[:60] + ("..." if len(line) > 60 else "")
+                        break
+            if label and label not in seen:
+                seen.add(label)
+                sources.append(label)
+
         result = chain.invoke(query)
         logger.info("Answered query: %s", query[:80])
         return {"answer": result, "sources": sources}
